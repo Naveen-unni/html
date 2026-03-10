@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    /* CSS for the class added by setAttribute */
+    .highlighted {
+      background-color: yellow;
+      padding: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<p id="demo">Original Text</p>
+
+<script>
+  // select element using DOM
+  let element = document.getElementById("demo");
+
+  // change text
+  element.innerHTML = "Welcome";
+
+  // change style directly
+  element.style.color = "red";
+  element.style.fontSize = "30px";
+
+  // change/add attribute using setAttribute
+  element.setAttribute("title", "This is a tooltip text"); // hover shows tooltip
+  element.setAttribute("class", "highlighted");           // adds class with styling
+</script>
+
+</body>
+</html>

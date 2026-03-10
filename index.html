@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JavaScript Portfolio Test</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+padding:0;
+scroll-behavior:smooth;
+}
+
+header{
+background:#333;
+color:white;
+padding:15px;
+position:fixed;
+width:100%;
+top:0;
+}
+
+nav a{
+color:white;
+margin-right:20px;
+text-decoration:none;
+}
+
+section{
+padding:100px 20px;
+height:600px;
+}
+
+.dark #home{
+background:#121212;
+color:white;
+}
+
+#about{
+background:#ddd;
+}
+
+#contact{
+background:#ccc;
+}
+
+#topBtn{
+position:fixed;
+bottom:20px;
+right:20px;
+display:none;
+padding:10px;
+}
+
+/* SCROLL ANIMATION */
+
+.scroll-box{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.scroll-box.show{
+opacity:1;
+transform:translateY(0);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<button onclick="darkMode()">Dark Mode</button>
+
+</header>
+
+<section id="home">
+
+<h1>Typing Animation</h1>
+<h2 id="typing"></h2>
+
+</section>
+
+<section id="about" class="scroll-box">
+
+<h1>Scroll Section</h1>
+<p>Scroll down to see scroll to top button.</p>
+
+</section>
+
+<section id="contact" class="scroll-box">
+
+<h1>Contact Form</h1>
+
+<form onsubmit="return validate()">
+
+<input id="name" placeholder="Enter name"><br><br>
+
+<input id="email" placeholder="Enter email"><br><br>
+
+<button type="submit">Submit</button>
+
+</form>
+
+</section>
+
+<button id="topBtn">Top</button>
+
+<script>
+
+/* DARK MODE */
+
+function darkMode(){
+document.body.classList.toggle("dark");
+}
+
+
+/* TYPING ANIMATION */
+
+const text="Web Developer";
+let i=0;
+
+function typing(){
+
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,100);
+}
+
+}
+
+typing();
+
+
+/* SCROLL TO TOP */
+
+let topBtn=document.getElementById("topBtn");
+
+window.addEventListener("scroll",function(){
+
+if(window.scrollY>300){
+topBtn.style.display="block";
+}else{
+topBtn.style.display="none";
+}
+
+});
+
+topBtn.onclick=function(){
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+};
+
+
+/* FORM VALIDATION */
+
+function validate(){
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+
+if(name===""){
+alert("Enter your name");
+return false;
+}
+
+if(email===""){
+alert("Enter your email");
+return false;
+}
+
+alert("Form Submitted");
+return true;
+
+}
+
+
+/* SCROLL ANIMATION */
+
+let boxes=document.querySelectorAll(".scroll-box");
+
+window.addEventListener("scroll",function(){
+
+boxes.forEach(function(box){
+
+let position=box.getBoundingClientRect().top;
+let screenHeight=window.innerHeight;
+
+if(position<screenHeight-100){
+box.classList.add("show");
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>

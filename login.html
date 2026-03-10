@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login Page</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f2f2f2;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+input{
+display:block;
+margin:10px 0;
+padding:8px;
+width:200px;
+}
+
+button{
+padding:10px;
+width:100%;
+background:#4CAF50;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Login</h2>
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+function login(){
+
+let user = document.getElementById("username").value;
+let pass = document.getElementById("password").value;
+
+let correctUser = "admin";
+let correctPass = "1234";
+
+if(user === correctUser && pass === correctPass){
+document.getElementById("message").innerHTML = "Login Successful";
+}
+else{
+document.getElementById("message").innerHTML = "Invalid Username or Password";
+}
+
+}
+
+</script>
+
+</body>
+</html>
