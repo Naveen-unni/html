@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { height: 2000px; font-family: sans-serif; padding: 50px; }
+    /* The button sits in the bottom right corner */
+    #top-btn { position: fixed; bottom: 30px; right: 30px; font-size: 24px; cursor: pointer; padding: 10px; border-radius: 50%; }
+  </style>
+</head>
+<body>
+
+  <h1>Scroll way down! ↓</h1>
+  <button id="top-btn">⬆️</button>
+
+  <script>
+    // Tell the window to scroll to the top (X: 0, Y: 0) smoothly
+    document.getElementById("top-btn").onclick = function() {
+      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    };
+  </script>
+
+</body>
+</html>

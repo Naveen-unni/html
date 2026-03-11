@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 100px; }
+    button { padding: 15px 30px; font-size: 1.2rem; cursor: pointer; border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+  <h2>Hire me:</h2>
+  <button id="copy-btn">student@email.com (Click to Copy)</button>
+
+  <script>
+    const btn = document.getElementById("copy-btn");
+    
+    btn.onclick = function() {
+      // 1. Write the email into the user's actual clipboard
+      navigator.clipboard.writeText("student@email.com");
+      
+      // 2. Change the button text so they know it worked
+      btn.textContent = "✅ Email Copied!";
+      
+      // 3. Optional: Change it back after 2 seconds (2000 milliseconds)
+      setTimeout(function() { btn.textContent = "student@email.com (Click to Copy)"; }, 2000);
+    };
+  </script>
+
+</body>
+</html>

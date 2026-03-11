@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Simple Webpage</title>
+  
+  <style>
+    /* --- THE CSS YOU PROVIDED --- */
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+       /* This one line makes the color switch smooth! */
+    }
+
+    /* The exact class our JavaScript will add */
+    .dark-mode {
+      background-color: #222;
+      color: white;
+    }
+
+    /* Make all buttons look the same so we don't need extra ID rules */
+    button {
+      font-size: 16px;
+      padding: 10px;
+      
+    }
+  </style>
+  
+</head>
+<body>
+
+  <button id="dark-btn">🌙 Toggle Dark Mode</button>
+
+  <h1>My JavaScript Article</h1>
+  <p>Read the text below, then scroll to the bottom.</p>
+
+  <div style="height: 1500px; background: rgba(128,128,128,0.1); padding: 20px; margin: 20px 0;">
+    <p>Imagine a really long article right here...</p>
+    <br><br><br>
+    <p>Keep scrolling down to the bottom! ↓</p>
+  </div>
+
+  <button id="top-btn">⬆️ Back to Top</button>
+
+  <script>
+    // FEATURE 1: Dark Mode
+    // Grab the button, wait for a click, then run the code from your console demo!
+    document.getElementById("dark-btn").onclick = function() {
+      document.body.classList.toggle("dark-mode");
+    };
+
+    // FEATURE 2: Scroll to Top
+    // Grab the button, wait for a click, then run the code from your console demo!
+    document.getElementById("top-btn").onclick = function() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dark Mode Only</title>
+  <style>
+    /* --- CSS: The Look --- */
+    
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      padding-top: 100px;
+      /* Smoothly fades the colors when switching */
+      transition: background-color 0.4s, color 0.4s; 
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 2px solid #333;
+      background-color: white;
+    }
+
+    /* JavaScript will attach this class to the body when the button is clicked */
+    .dark-mode {
+      background-color: #1a1a1a;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>My Website</h1>
+  <p>Click the button below to turn off the lights!</p>
+
+  <button id="theme-btn">🌙 Switch to Dark Mode</button>
+
+  <script>
+    
+    // 1. Find the button on the page
+    const themeBtn = document.getElementById("theme-btn");
+
+    // 2. Listen for a click
+    themeBtn.onclick = function() {
+      
+      // 3. Toggle the 'dark-mode' class on the whole body
+      document.body.classList.toggle("dark-mode");
+      
+      // 4. Update the text inside the button
+      if (document.body.classList.contains("dark-mode")) {
+        themeBtn.textContent = "☀️ Switch to Light Mode";
+      } else {
+        themeBtn.textContent = "🌙 Switch to Dark Mode";
+      }
+      
+    };
+
+  </script>
+
+</body>
+</html>

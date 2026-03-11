@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 100px; background: #f4f4f9; }
+    h1 { color: #333; font-size: 3rem; }
+  </style>
+</head>
+<body>
+
+  <h1><span id="greeting"></span>, I'm a Web Developer!</h1>
+
+  <script>
+    // 1. Get the current hour of the day (0 to 23)
+    let hour = new Date().getHours();
+    let greetingText = document.getElementById("greeting");
+
+    // 2. Decide what to say based on the hour
+    if (hour < 12) {
+      greetingText.textContent = "Good Morning ☕";
+    } else if (hour < 18) {
+      greetingText.textContent = "Good Afternoon ☀️";
+    } else {
+      greetingText.textContent = "Good Evening 🌙";
+    }
+  </script>
+
+</body>
+</html>
